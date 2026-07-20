@@ -70,5 +70,17 @@ namespace TodoApi.Features.TodoItems.Controllers
 
             return NoContent();
         }
+
+        // PATCH: api/TodoItems/5/complete
+        [HttpPatch("{id}/complete")]
+        public async Task<IActionResult> MarkComplete([FromRoute] long id)
+        {
+            var marked = await _todoService.MarkCompleteAsync(id);
+
+            if (!marked)
+                return NotFound();
+
+            return NoContent();
+        }
     }
 }
