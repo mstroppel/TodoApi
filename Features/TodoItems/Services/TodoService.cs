@@ -51,6 +51,17 @@ public class TodoService: ITodoService
         }
     }
 
+    public async Task<bool> CompleteAsync(long id)
+    {
+        var todoItem = await _context.TodoItems.FindAsync(id);
+        if (todoItem == null)
+            return false;
+
+        todoItem.IsComplete = true;
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
     public async Task<bool> DeleteAsync(long id)
     {
         var todoItem = await _context.TodoItems.FindAsync(id);

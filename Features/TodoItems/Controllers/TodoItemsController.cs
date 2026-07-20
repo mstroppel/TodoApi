@@ -46,6 +46,18 @@ namespace TodoApi.Features.TodoItems.Controllers
             return NoContent();
         }
 
+        // PATCH: api/TodoItems/5/complete
+        [HttpPatch("{id}/complete")]
+        public async Task<IActionResult> CompleteTodoItem([FromRoute] long id)
+        {
+            var completed = await _todoService.CompleteAsync(id);
+
+            if (!completed)
+                return NotFound();
+
+            return NoContent();
+        }
+
         // POST: api/TodoItems
         [HttpPost]
         public async Task<ActionResult<TodoItem>> PostTodoItem(TodoItem todoItem)
