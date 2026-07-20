@@ -62,6 +62,17 @@ public class TodoService: ITodoService
         return true;
     }
 
+    public async Task<bool> MarkCompleteAsync(long id)
+    {
+        var todoItem = await _context.TodoItems.FindAsync(id);
+        if (todoItem == null)
+            return false;
+
+        todoItem.IsComplete = true;
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
     private bool TodoItemExists(long id)
     {
         return _context.TodoItems.Any(e => e.Id == id);

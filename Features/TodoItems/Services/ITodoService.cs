@@ -9,4 +9,5 @@ public interface ITodoService
     Task<bool> UpdateAsync(long id, TodoItem todoItem);
     Task<TodoItem> CreateAsync(TodoItem todoItem);
     Task<bool> DeleteAsync(long id);
+    Task<bool> MarkCompleteAsync(long id);
 }
